@@ -2,13 +2,7 @@
 #include <bit>
 #include <cstdint>
 #include <optional>
-#include "gobjects.hh"
-#include "gworld.hh"
-#include "gengine.hh"
-#include "fname.hh"
-#include "name.hh"
-#include "ftext.hh"
-#include "field.hh"
+#endif
 
 namespace FN::Decryption {
 constexpr std::uint32_t byte_swap32(std::uint32_t x)
@@ -20,29 +14,28 @@ using FieldReader = sdk::field::reader;
 inline std::uintptr_t decode_ffield_pointer(std::uintptr_t raw)
 { thread_local FieldReader decoder; return decoder.decode(raw); }
 constexpr std::uint32_t decode_internal_index(std::uint32_t encoded) {
-    const auto value = ((0U - encoded) + 0xC1E0BFCBU);
+    const auto value = ((encoded * 0x6CAA3117U) + 0xFC699F0FU);
     return value;
 }
 constexpr std::uint32_t decode_property_offset(std::uint32_t encoded)
 { return encoded; }
-#define FN_FNAME_HELPERS_VERIFIED 1
 inline std::uint32_t decrypt_fname_index(std::uint32_t raw)
 {
     if (raw == 0x0U) return 0x0U;
-    if (raw == 0xB52B23ABU) return 0xB52B23ABU;
-    return 0xB52B23ABU - raw;
+    if (raw == 0x2427223U) return 0x84F10BDBU;
+    return 0x84F10BDBU + 0x6CAA3117U * raw;
 }
 
 inline std::uint32_t decrypt_fname_number(std::uint32_t raw)
 {
     if (raw == 0x0U) return 0xFFFFFFFFU;
-    if (raw == 0x47ACB1AFU) return 0x47ACB1AEU;
-    return 0x47ACB1AEU - raw;
+    if (raw == 0xF2DD4928U) return 0x5E8DC567U;
+    return 0x5E8DC567U + 0x6CAA3117U * raw;
 }
 
 inline std::uint16_t decrypt_fname_len(std::uint16_t header)
-{ return static_cast<std::uint16_t>((header & 0x3FFU) ^ 0x175U); }
-inline bool is_fname_wide(std::uint16_t header) { return (header & 0x8000U) != 0; }
+{ return static_cast<std::uint16_t>(((header >> 1) & 0x3FFU) ^ 0x2ADU); }
+inline bool is_fname_wide(std::uint16_t header) { return (header & 0x1U) != 0; }
 inline constexpr std::uintptr_t fname_number_offset = 0x2;
 inline constexpr std::uintptr_t fname_redirect_offset = 0x6;
 inline constexpr std::uintptr_t fname_text_offset = 0x2;
@@ -50,39 +43,28 @@ template<class Read> std::uintptr_t get_fname_entry(std::uint32_t raw, std::uint
 {
     const auto index = decrypt_fname_index(raw);
     std::uintptr_t chunk{};
-    if (!read(base + 0x1C4786C0 + 0x6768 + std::uintptr_t{index >> 16} * sizeof(std::uintptr_t), &chunk, sizeof(chunk)) || !chunk) return 0;
+    if (!read(base + 0x1BC7E5C0 + 0x6768 + std::uintptr_t{index >> 16} * sizeof(std::uintptr_t), &chunk, sizeof(chunk)) || !chunk) return 0;
     return chunk + std::uintptr_t{index & 0xFFFFU} * 2;
 }
 
-inline void decrypt_fname_bytes(const std::uint8_t* src, std::uint8_t* dst, std::uint32_t byte_len, std::uint32_t len)
+inline void transform_fname_bytes(const std::uint8_t* src, std::uint8_t* dst, std::uint32_t count, std::uint32_t len)
 {
-    if (!dst || (!src && byte_len)) return;
-    const std::uint32_t product = 0x2090U * len;
-    std::uint32_t state = ((product + 0x7CFB30U) >> 21) ^ (0xFF8304CCU - product);
-    for (std::uint32_t pass = 0; pass < 2; ++pass)
-        for (std::uint64_t i = pass; i < byte_len; i += 2)
-        {
-            dst[i] = static_cast<std::uint8_t>(state - src[i] + 0x46U);
-            const std::uint32_t mixed = 0x7CFB33U + 0x2090U * state;
-            state = ~(mixed ^ (mixed >> 21));
-        }
-    dst[byte_len] = 0;
+    const std::uint32_t mixed = 0x1F6DU * len + 0x37C4A2U;
+    std::uint32_t state = (len ^ std::rotl(len, 26)) + (mixed ^ (mixed >> 10));
+    for (std::uint32_t i = 0; i < count; ++i) {
+        const std::uint32_t next = 0x1F6DU * state + 0x37C4A2U;
+        state = (state ^ std::rotl(state, 26)) + (next ^ (next >> 10));
+        dst[i] = static_cast<std::uint8_t>(0x15U * (src[i] - state));
+    }
+    for (std::uint32_t i = 0; i < count / 2; ++i) { const auto saved = dst[i]; dst[i] = dst[count - 1 - i]; dst[count - 1 - i] = saved; }
 }
+
+inline void decrypt_fname_bytes(const std::uint8_t* src, std::uint8_t* dst, std::uint32_t count, std::uint32_t len)
+{ if (!dst || (!src && count)) return; transform_fname_bytes(src,dst,count,len); dst[count]=0; }
+inline bool decrypt_fname_bytes(std::uint8_t* bytes, std::size_t count, std::uint32_t len)
+{ if (!bytes || count > UINT32_MAX) return false; transform_fname_bytes(bytes,bytes,static_cast<std::uint32_t>(count),len); return true; }
 inline std::uint32_t fname(std::uint32_t raw) { return decrypt_fname_index(raw); }
 inline std::int32_t fname_suffix(std::uint32_t raw) { return std::bit_cast<std::int32_t>(decrypt_fname_number(raw)); }
-inline bool decrypt_fname_bytes(std::uint8_t* bytes, std::size_t byte_count, std::uint32_t len)
-{
-    if (!bytes || byte_count > UINT32_MAX) return false;
-    const std::uint32_t product = 0x2090U * len;
-    std::uint32_t state = ((product + 0x7CFB30U) >> 21) ^ (0xFF8304CCU - product);
-    for (std::size_t pass = 0; pass < 2; ++pass)
-        for (auto i = pass; i < byte_count; i += 2) {
-            bytes[i] = static_cast<std::uint8_t>(state - bytes[i] + 0x46U);
-            const std::uint32_t mixed = 0x7CFB33U + 0x2090U * state;
-            state = ~(mixed ^ (mixed >> 21));
-        }
-    return true;
-}
 
 template<class Read> std::optional<std::string> resolve_fname(std::uint32_t raw, std::uintptr_t base, Read&& read)
 {
