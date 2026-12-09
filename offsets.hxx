@@ -7,58 +7,88 @@ namespace FN::O
 {
     namespace Engine
     {
-        inline std::uintptr_t UWorld = 0x1C5CA2F0;
-        inline std::uintptr_t GEngine = 0x1C5CBD78;
+        inline std::uintptr_t UWorld = 0x1BDD0240;
+        inline std::uintptr_t GEngine = 0x1BDD1CC8;
         inline std::uintptr_t GameViewport = 0xB70;
         inline std::uintptr_t ViewportWorld = 0x78;
-        inline std::uintptr_t GNames = 0x1C4786C0;
-        inline std::uintptr_t FNamePool = 0x1C4786C0;
-        inline std::uintptr_t GObjects = 0x1C556120;
-        inline std::uintptr_t GObjectCount = 0x1C556134;
+        inline std::uintptr_t GNames = 0x1BC7E5C0;
+        inline std::uintptr_t FNamePool = 0x1BC7E5C0;
+        inline std::uintptr_t GObjects = 0x1BD5C098;
+        inline std::uintptr_t GObjectCount = 0x1BD5C0A4;
+    }
+
+    namespace FString
+    {
+        inline std::uintptr_t FData = 0x0; // will fix next update
+        inline std::uintptr_t FLength = 0x8;
+    }
+
+    namespace RankedProgressReplicatedData
+    {
+        inline std::uintptr_t Rank = 0x10;
+    }
+
+    namespace SceneCamera
+    {
+        inline std::uintptr_t ViewStates = 0xD0;
+        inline std::uintptr_t ConcreteState = 0x8;
+        inline std::uintptr_t Matrices = 0x560;
+    }
+
+    namespace NetDriver
+    {
+        inline std::uintptr_t ServerConnection = 0x118;
+    }
+
+    namespace SkinnedMeshComponent
+    {
+        inline std::uintptr_t SkeletalMesh = 0x5E8;
+        inline std::uintptr_t SkinnedAsset = 0x5F0;
+    }
+
+    namespace PlayerNames
+    {
+        inline std::uintptr_t CustomGetterSlot = 0x750;
+        inline std::uintptr_t CustomMask = 0x80;
+        inline std::uintptr_t UpdateFlags = 0x92C;
+        inline std::uintptr_t UpdateMask = 0x6;
+        inline std::uintptr_t ClientNames = 0xA70;
+        inline std::uintptr_t FirstClientString = 0x8;
+        inline std::uintptr_t Transform = 0x86A13A;
     }
 
     namespace Functions
     {
-        inline std::uintptr_t FNameToString = 0x716A0;
-        inline std::uintptr_t ProcessEvent = 0x1245D4;
+        inline std::uintptr_t GetBoneMatrix = 0x91FD40;
+        inline std::uintptr_t FNameToString = 0x768DE;
+        inline std::uintptr_t StaticFindObject = 0x9864FE1; // FStringView overload: class outer &{UTF-16 pointer,int32 length}
     }
 
     namespace UObject
     {
-        inline std::uintptr_t VTable = 0x0; //idk brah
-        inline std::uintptr_t ObjectFlags = 0x10;
-        inline std::uintptr_t InternalIndex = 0x14;
-        inline std::uintptr_t ClassPrivate = 0x8;
+        inline std::uintptr_t VTable = 0x0; // will fix next update
+        inline std::uintptr_t ObjectFlags = 0x8;
+        inline std::uintptr_t InternalIndex = 0xC;
+        inline std::uintptr_t ClassPrivate = 0x20;
         inline std::uintptr_t NamePrivate = 0x18;
-        inline std::uintptr_t OuterPrivate = 0x20;
+        inline std::uintptr_t OuterPrivate = 0x10;
     }
 
     namespace World
     {
-        inline std::uintptr_t Levels = 0x1F8;
-        inline std::uintptr_t OwningGameInstance = 0x258;
+        inline std::uintptr_t Levels = 0x1E8;
+        inline std::uintptr_t OwningGameInstance = 0x248;
         inline std::uintptr_t PersistentLevel = 0x40;
-        inline std::uintptr_t GameState = 0x1E0;
-        inline std::uintptr_t Seconds = 0x1A0;
-        inline std::uintptr_t CameraLocationPointer = 0x180;
-        inline std::uintptr_t CameraRotationPointer = 0x190;
-        inline constexpr std::uintptr_t LocationPointer = 0x180;
-        inline constexpr std::uintptr_t RotationPointer = 0x190;
+        inline std::uintptr_t GameState = 0x1D0;
+        inline std::uintptr_t CameraLocationPointer = 0x178;
+        inline std::uintptr_t CameraRotationPointer = 0x188;
         inline std::uintptr_t NetDriver = 0x48;
-        inline std::uintptr_t AuthorityGameMode = 0x1D8;
+        inline std::uintptr_t AuthorityGameMode = 0x1C8;
         inline std::uintptr_t NetworkManager = 0x68;
-        inline std::uintptr_t NavigationSystem = 0x1D0;
-        inline std::uintptr_t StreamingLevels = 0xB0;
-        inline std::uintptr_t ParameterCollectionInstances = 0x260;
-    }
-
-    namespace Level
-    {
-        inline std::uintptr_t Actors = 0x130;
-        inline std::uintptr_t OwningWorld = 0x98;
-        inline std::uintptr_t Model = 0xA0;
-        inline std::uintptr_t LevelScriptActor = 0xC8;
-        inline std::uintptr_t WorldSettings = 0x2C0;
+        inline std::uintptr_t PhysicsCollisionHandler = 0x70;
+        inline std::uintptr_t NavigationSystem = 0x1C0;
+        inline std::uintptr_t StreamingLevels = 0xA8;
+        inline std::uintptr_t ParameterCollectionInstances = 0x250;
     }
 
     namespace GameInstance
@@ -70,6 +100,7 @@ namespace FN::O
     {
         inline std::uintptr_t PlayerArray = 0x290;
         inline std::uintptr_t ReplicatedWorldTimeSecondsDouble = 0x2A8;
+        inline std::uintptr_t ServerWorldTimeSecondsDelta = 0x2B0;
     }
 
     namespace LocalPlayer
@@ -93,6 +124,17 @@ namespace FN::O
         inline std::uintptr_t InputRollScale = 0x4D8;
         inline std::uintptr_t SpectatorPawn = 0x660;
         inline std::uintptr_t bShowMouseCursor = 0x4DC;
+    }
+
+    namespace FortPlayerController
+    {
+        inline std::uintptr_t TargetedFortPawn = 0x17B8;
+        inline std::uintptr_t PlayerAimOffset = 0x2410;
+        inline std::uintptr_t WeaponOffsetCorrection = 0x2440;
+        inline std::uintptr_t AdditionalAimOffset = 0x23E0;
+        inline std::uintptr_t InteractionComponent = 0x29D8;
+        inline std::uintptr_t WeaponRecoilOffset = 0x2428;
+        inline std::uintptr_t LocationUnderReticle = 0x2280;
     }
 
     namespace PlayerState
@@ -150,13 +192,14 @@ namespace FN::O
 
     namespace PrimitiveComponent
     {
-        inline std::uintptr_t LastRenderTime = 0x330;
+        inline std::uintptr_t LastRenderTime = 0x328;
     }
 
     namespace SceneComponent
     {
         inline std::uintptr_t RelativeLocation = 0x138;
         inline std::uintptr_t ComponentVelocity = 0x180;
+        inline std::uintptr_t ComponentToWorld = 0x1E0;
         inline std::uintptr_t bComponentToWorldUpdated = 0x198;
         inline std::uintptr_t Parent = 0xC8;
         inline std::uintptr_t AttachParent = 0xC8;
@@ -173,8 +216,11 @@ namespace FN::O
 
     namespace SkeletalMeshComponent
     {
-        inline std::uintptr_t CachedComponentSpaceTransforms = 0x9B8;
-        inline std::uintptr_t GlobalAnimRateScale = 0x9F8;
+        inline std::uintptr_t BoneArray = 0x660;
+        inline std::uintptr_t BoneCache = 0x670;
+        inline std::uintptr_t CurrentReadComponentTransforms = 0x6C8;
+        inline std::uintptr_t CachedComponentSpaceTransforms = 0x9D0;
+        inline std::uintptr_t GlobalAnimRateScale = 0xA80;
     }
 
     namespace FortPlayerState
@@ -186,6 +232,7 @@ namespace FN::O
     namespace FortPlayerStateAthena
     {
         inline std::uintptr_t TeamIndex = 0x1001;
+        inline std::uintptr_t RebootCount = 0x16A4;
         inline std::uintptr_t KillScore = 0x1018;
         inline std::uintptr_t SeasonLevelUIDisplay = 0x101C;
     }
@@ -227,6 +274,7 @@ namespace FN::O
         inline std::uintptr_t DefaultAspectRatio = 0x29C;
         inline std::uintptr_t ViewTarget = 0x310;
         inline std::uintptr_t CameraCachePrivate = 0x15A0;
+        inline std::uintptr_t bDefaultConstrainAspectRatio = 0x28B8;
     }
 
     namespace FCameraCacheEntry
@@ -236,7 +284,7 @@ namespace FN::O
 
     namespace FMinimalViewInfo
     {
-        inline std::uintptr_t Location = 0x0; // idk brah
+        inline std::uintptr_t Location = 0x0; // will fix next update
         inline std::uintptr_t Rotation = 0x18;
         inline std::uintptr_t FOV = 0x30;
     }
@@ -244,17 +292,22 @@ namespace FN::O
     namespace FortWeapon
     {
         inline std::uintptr_t WeaponData = 0x698;
-        inline std::uintptr_t AmmoCount = 0x1230;
-        inline std::uintptr_t bIsReloadingWeapon = 0x3B9;
+        inline std::uintptr_t AmmoCount = 0x1228;
+        inline std::uintptr_t bIsReloadingWeapon = 0x3C9;
         inline std::uintptr_t LastFireTime = 0x1124;
         inline std::uintptr_t LastFireTimeVerified = 0x112C;
-        inline std::uintptr_t bIsChargingWeapon = 0x3B8;
-        inline std::uintptr_t WeaponLevel = 0x11F0;
-        inline std::uintptr_t LastFireAbilityTime = 0x17C4;
-        inline std::uintptr_t CurrentReloadDuration = 0x11C8;
-        inline std::uintptr_t bIsReloading = 0x3B9;
-        inline std::uintptr_t CurrentCharge = 0x1260;
-        inline std::uintptr_t ChargeTime = 0x125C;
+        inline std::uintptr_t bIsChargingWeapon = 0x3C8;
+        inline std::uintptr_t WeaponLevel = 0x11E8;
+        inline std::uintptr_t LastFireAbilityTime = 0x1644;
+        inline std::uintptr_t CurrentReloadDuration = 0x11C0;
+        inline std::uintptr_t bIsReloading = 0x3C9;
+        inline std::uintptr_t CurrentCharge = 0x123C;
+        inline std::uintptr_t ChargeTime = 0x1238;
+    }
+
+    namespace FortControllerComponent_Interaction
+    {
+        inline std::uintptr_t StartInteractTime = 0x2B8;
     }
 
     namespace FortAthenaVehicle
@@ -272,6 +325,7 @@ namespace FN::O
     namespace FortItemDefinition
     {
         inline std::uintptr_t ItemName = 0x38;
+        inline std::uintptr_t RarityStruct = 0x18EA0390;
         inline std::uintptr_t ItemType = 0x98;
         inline std::uintptr_t PrimaryAssetIdItemTypeOverride = 0x99;
         inline std::uintptr_t DisplayName = 0x38;
@@ -304,7 +358,17 @@ namespace FN::O
     namespace FortWeaponItemDefinition
     {
         inline std::uintptr_t DisplayTier = 0x296;
-        inline std::uintptr_t Rarity = 0x296;
+    }
+
+    namespace Level
+    {
+        inline std::uintptr_t OwningWorld = 0xD0;
+        inline std::uintptr_t Model = 0xD8;
+        inline std::uintptr_t ModelComponents = 0xE0;
+        inline std::uintptr_t LevelScriptActor = 0x100;
+        inline std::uintptr_t WorldSettings = 0x2C0;
+        inline std::uintptr_t NavListStart = 0x108;
+        inline std::uintptr_t NavListEnd = 0x110;
     }
 
     namespace Controller
